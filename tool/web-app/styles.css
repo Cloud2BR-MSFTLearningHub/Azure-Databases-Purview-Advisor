@@ -5,6 +5,10 @@ body {
     background-color: #f4f4f4;
 }
 
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
 header {
     background-color: #0078d4;
     color: white;
@@ -521,4 +525,66 @@ body.dark-mode .footer-linkedin {
 }
 body.dark-mode .footer-copy {
     color: #666;
+}
+
+header {
+  background: #003366;
+}
+
+main {
+  width: 96%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  line-height: 1.65;
+}
+
+.left-panel, .right-panel {
+  min-width: 0;
+}
+
+select, button {
+  font: inherit;
+}
+
+button, #toggle-advanced {
+  background-color: #003366;
+}
+
+button:hover, #toggle-advanced:hover {
+  background-color: #004a99;
+}
+
+#theme-toggle, .tooltip-icon {
+  background: transparent;
+}
+
+#export-btn {
+  background: #1f6f3a;
+}
+
+button:focus-visible, select:focus-visible, a:focus-visible {
+  outline: 3px solid #004a99;
+  outline-offset: 3px;
+}
+
+#theme-toggle:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+body.dark-mode select {
+  background: #1e2a3a;
+  color: #e5f1ff;
+  border: 1px solid #526376;
+}
+
+body.dark-mode button:focus-visible,
+body.dark-mode select:focus-visible,
+body.dark-mode a:focus-visible {
+  outline-color: #93c5fd;
+}
+
+body.dark-mode .tooltip-icon {
+  color: #93c5fd;
 }
