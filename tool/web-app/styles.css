@@ -559,6 +559,11 @@ button:hover, #toggle-advanced:hover {
   background: transparent;
 }
 
+#theme-toggle {
+  width: auto;
+  margin-left: 0;
+}
+
 #export-btn {
   background: #1f6f3a;
 }
