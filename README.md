@@ -245,6 +245,8 @@ Click here to read more about a [quick guide on MongoDB Atlas on Azure](./nosql/
 <details>
 <summary><b>Azure Cache for Redis</b> (PaaS) - Click to expand </summary>
 
+> **Azure Cache for Redis retirement:** Enterprise and Enterprise Flash retire March 31, 2027; Basic, Standard, and Premium retire September 30, 2028. Plan migration to Azure Managed Redis and check tier-specific requirements in [Microsoft's retirement FAQ](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/retirement-faq).
+
 > In-memory data store used for caching, messaging, and fast key-value operations.
 
 > - **Benefits:** Ultra-low latency and high throughput data access.<br/>

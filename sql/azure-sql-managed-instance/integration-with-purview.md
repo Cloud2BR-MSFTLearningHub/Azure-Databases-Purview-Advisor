@@ -5,7 +5,7 @@
 Costa Rica
 
 [![Microsoft Purview](https://img.shields.io/badge/Microsoft-Purview-blue)](https://learn.microsoft.com/en-us/azure/purview/)
-[![Azure SQL Managed Instance](https://img.shields.io/badge/Azure-SQLMI-blue)](https://learn.microsoft.com/en-us/azure/sql-managed-instance/)
+[![Azure SQL Managed Instance](https://img.shields.io/badge/Azure-SQLMI-blue)](https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/)
 
 Last updated: 2026-12-06
 
