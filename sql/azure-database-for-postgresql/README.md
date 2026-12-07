@@ -73,20 +73,11 @@ conn.close()
 
 ## Single Server vs. Flexible Server in Azure PostgreSQL
 
-> Azure supports two key deployment models, each with its trade-offs:
-
-| Aspect | Single Server | Flexible Server |
-|--------|----------------|------------------|
-| **Platform** | Windows-based | Linux-based |
-| **HA Options** | No zone redundancy | Zone-redundant HA |
-| **Scaling** | Basic compute tiers | Burstable and scalable compute tiers |
-| **Pause/Resume** | Not supported | Supported (ideal for dev/test) |
-| **Custom Configs** | Limited | Rich tuning via server parameters |
-| **Networking** | No private DNS | Supports VNET and Private DNS |
-| **Replication** | Limited support | Native logical replication supported |
-
-> [!TIP]
-> *Flexible Server* is optimized for modern app workloads needing **custom tuning**, **HA**, and **cost flexibility**.
+Azure Database for PostgreSQL Single Server retired on March 28, 2025. It is
+not a current deployment option. For current workloads, evaluate
+[Azure Database for PostgreSQL Flexible Server](https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/overview)
+and verify its supported features, versions, and regional availability. See the
+[Microsoft retirement announcement](https://azure.microsoft.com/en-us/updates?id=azure-database-for-postgresql-single-server-will-be-retired-migrate-to-flexible-server-by-28-march-2025).
 
 ## Performance Tuning Options in Azure PostgreSQL
 
