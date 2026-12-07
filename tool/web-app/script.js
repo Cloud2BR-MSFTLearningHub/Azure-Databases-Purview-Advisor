@@ -200,8 +200,8 @@ document.getElementById('advisor-form').addEventListener('submit', async (event)
             justification = 'Azure Databricks is optimized for AI/ML and big data analytics, supporting collaborative data science and advanced analytics. Cosmos DB can be used for storing and serving large, diverse datasets with global distribution.';
             confidence = 80;
         } else if (data.use_case === 'cache' || (data.query_complexity === 'simple' && data.latency === '<10ms')) {
-            recommendation = 'Azure Cache for Redis';
-            justification = 'Azure Cache for Redis is perfect for caching, session storage, and real-time analytics, boosting performance for high-throughput applications with sub-millisecond latency.';
+            recommendation = 'Azure Managed Redis';
+            justification = 'Evaluate Azure Managed Redis for caching and session workloads. Confirm tier, region, performance, compatibility, and cost for your workload.';
             confidence = 90;
         } else if (data.data_type === 'structured') {
             if (data.consistency === 'strong' && data.scalability === 'global') {
@@ -272,8 +272,8 @@ document.getElementById('advisor-form').addEventListener('submit', async (event)
                 confidence = 85;
             }
         } else if (data.use_case === 'cache') {
-            recommendation = 'Azure Cache for Redis';
-            justification = 'Azure Cache for Redis is perfect for caching, session storage, and real-time analytics, boosting performance for high-throughput applications.';
+            recommendation = 'Azure Managed Redis';
+            justification = 'Evaluate Azure Managed Redis for caching and session workloads. Confirm tier, region, performance, compatibility, and cost for your workload.';
             confidence = 90;
         }
         // Show result
@@ -283,7 +283,7 @@ document.getElementById('advisor-form').addEventListener('submit', async (event)
                 <p><strong>${recommendation}</strong></p>
                 <p>${justification}</p>
                 <div class="confidence-bar"><span style="width:${confidence}%;"></span></div>
-                <p class="confidence-label">Confidence: ${confidence}%</p>
+                <p class="confidence-label">Illustrative rule score: ${confidence}% (not a measured probability)</p>
             </div>
         `;
         document.getElementById('export-btn').style.display = 'inline-block';
@@ -305,7 +305,7 @@ function showJustification(justification, confidence) {
         <span id="extended-service-def"></span>
     </div>
     <div style="font-size:0.97em;color:#b71c1c;margin-bottom:0.5em;">
-        <strong>Disclaimer:</strong> This tool is an advisor only. For official guidance, support, or more detailed information, please refer to <a href='https://support.microsoft.com/contactus?ContactUsExperienceEntryPointAssetId=S.HP.SMC-HOME' target='_blank' rel='noopener'>Microsoft Sales and Support</a> or the official Microsoft documentation.
+        <strong>Disclaimer:</strong> This demo uses hard-coded rules and scores, not validated probabilities. It does not check live pricing, availability, or all requirements. Verify results against official Microsoft documentation and your workload needs.
     </div>`;
     document.getElementById('justification-text').innerHTML = extendedDef;
     justDiv.style.display = 'block';
@@ -328,7 +328,7 @@ function showJustification(justification, confidence) {
         'Azure Database for MySQL': `Azure Database for MySQL is a managed database service for app development and deployment with built-in high availability, security, and scaling. It supports community MySQL and offers flexible server deployment. Learn more at <a href='https://learn.microsoft.com/en-us/azure/mysql/' target='_blank'>Azure Database for MySQL documentation</a>.`,
         'Azure Synapse Analytics': `Azure Synapse Analytics is an integrated analytics service that accelerates time to insight across data warehouses and big data systems. It brings together big data and data warehousing into a single service for end-to-end analytics. Learn more at <a href='https://learn.microsoft.com/en-us/azure/synapse-analytics/' target='_blank'>Azure Synapse Analytics documentation</a>.`,
         'Azure Databricks': `Azure Databricks is an Apache Spark-based analytics platform optimized for the Microsoft Azure cloud. It provides collaborative notebooks, integrated workflows, and enterprise-grade security for big data analytics and AI. Learn more at <a href='https://learn.microsoft.com/en-us/azure/databricks/introduction/' target='_blank'>Azure Databricks documentation</a>.`,
-        'Azure Cache for Redis': `Azure Cache for Redis is a fully managed, in-memory cache that enables high-performance and scalable architectures. It is based on the popular open-source Redis cache and provides sub-millisecond data access to power fast, scalable applications. Learn more at <a href='https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-overview' target='_blank'>Azure Cache for Redis documentation</a>.`,
+        'Azure Managed Redis': `Azure Managed Redis is a managed in-memory data store. Review its <a href='https://learn.microsoft.com/en-us/azure/redis/overview' target='_blank' rel='noopener'>features and available tiers</a> and the <a href='https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/retirement-faq' target='_blank' rel='noopener'>Azure Cache for Redis retirement guidance</a>.`,
         'SQL Server on Azure Virtual Machines': `SQL Server on Azure Virtual Machines enables you to use full versions of SQL Server in the cloud without having to manage any on-premises hardware. It provides full control over the SQL Server instance and operating system. Learn more at <a href='https://learn.microsoft.com/en-us/azure/azure-sql/virtual-machines/windows/sql-server-on-azure-vm-iaas-what-is-overview?view=azuresql' target='_blank'>SQL Server on Azure VM documentation</a>.`,
         'MongoDB Atlas on Azure (SaaS)': `MongoDB Atlas on Azure is a fully managed MongoDB service that automates deployment, scaling, and management of MongoDB clusters on Azure. Learn more at <a href='https://azure.microsoft.com/en-us/solutions/mongodb/?msockid=38ec3806873362243e122ce086486339' target='_blank'>MongoDB Atlas on Azure documentation</a>.`,
         'Oracle Database on Azure (IaaS)': `Oracle Database on Azure enables you to run Oracle Database workloads on Azure infrastructure, providing high availability, security, and integration with Azure services. Learn more at <a href='https://learn.microsoft.com/en-us/azure/oracle/' target='_blank'>Oracle Database on Azure documentation</a>.`,

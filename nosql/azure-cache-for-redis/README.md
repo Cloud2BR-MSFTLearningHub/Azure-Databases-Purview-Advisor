@@ -41,13 +41,15 @@ Last updated: 2025-07-17
 ## Sample Code Snippet
 
 ```python
+import os
 import redis
 
-# Connect to the Azure Cache for Redis
-redis_client = redis.StrictRedis(
-    host='your-redis-endpoint',
-    port=6379,
-    password='your-redis-password',
+# Example for a nonclustered Basic, Standard, or Premium cache.
+redis_client = redis.Redis(
+    host=os.environ["REDIS_HOST"],
+    port=6380,
+    password=os.environ["REDIS_ACCESS_KEY"],
+    ssl=True,
     decode_responses=True
 )
 
@@ -58,6 +60,8 @@ redis_client.set("key", "value")
 value = redis_client.get("key")
 print(value)
 ```
+
+Use a secret store and prefer supported Microsoft Entra authentication where appropriate. Ports differ for Enterprise tiers and clustered deployments; see [TLS configuration](https://learn.microsoft.com/en-us/azure/azure-cache-for-redis/cache-tls-configuration).
 
 ## Security Features
 

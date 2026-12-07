@@ -27,7 +27,7 @@ Last updated: 2025-07-17
 
 - **High Availability**: Offers up to 99.99% SLA with built-in high availability.
 - **Automated Backups**: Daily backups with point-in-time restore capabilities.
-- **Scaling**: Easily scale compute and storage resources without downtime.
+- **Scaling**: Scale compute and storage as supported by the selected configuration. [Compute scaling restarts the server](https://learn.microsoft.com/en-us/azure/postgresql/scale/how-to-scale-compute) and causes an interruption.
 - **Security**: Advanced security features including encryption, firewall rules, and virtual network service endpoints.
 
 ## Use Cases

@@ -41,7 +41,7 @@ Last updated: 2025-07-17
 - **Open-source Compatibility**: Supports MySQL community edition, allowing developers to use familiar tools and frameworks.
 - **Automatic Backups**: Ensures data safety with automated backups and point-in-time restore capabilities.
 - **High Availability**: Offers built-in high availability with a service level agreement (SLA) of up to 99.99%.
-- **Scaling**: Easily scale up or down based on workload requirements without downtime.
+- **Scaling**: Adjust supported compute and storage settings to meet workload requirements; plan for possible service interruptions and verify the limits of the selected configuration.
 
 ## Use Cases
 
@@ -57,7 +57,7 @@ import mysql.connector
 # Establish a connection to the Azure Database for MySQL
 connection = mysql.connector.connect(
     host='your-server-name.mysql.database.azure.com',
-    user='your-username@your-server-name',
+    user='your-username',
     password='your-password',
     database='your-database-name'
 )
@@ -106,7 +106,7 @@ connection.close()
 > Azure Database for MySQL is built with enterprise-grade security and compliance in mind, these features help organizations meet stringent regulatory requirements while maintaining a secure data environment.
 
 - **Network Security**: Supports VNET integration, private endpoints, and firewall rules.
-- **Authentication**: Offers native MySQL authentication and integration with **Azure Active Directory**.
+- **Authentication**: Offers native MySQL authentication and integration with **Microsoft Entra ID**.
 - **Data Encryption**: Transparent data encryption at rest and SSL/TLS encryption in transit.
 - **Advanced Threat Protection**: Detects anomalous activities and potential vulnerabilities.
 - **Compliance Certifications**: Includes ISO 27001, HIPAA, PCI DSS, SOC 1/2/3, FedRAMP High, and more.

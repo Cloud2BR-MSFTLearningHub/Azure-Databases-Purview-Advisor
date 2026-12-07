@@ -107,7 +107,7 @@ Click here to read more about a [quick guide on Azure SQL Database](./sql/azure-
 
 > Fully managed SQL Server instance with near-complete compatibility with on-premises SQL Server.
 
-> - **Benefits:** Simplifies migration from on-premises without code changes.<br/>
+> - **Benefits:** Simplifies many on-premises migrations; assess compatibility and required application changes.<br/>
 > - **Differentiators:** Supports SQL Server Agent, linked servers, and cross-database transactions.<br/>
 > - **Use Cases:** Enterprise app migrations from legacy environments.<br/>
 > - **Related Products:** Azure Data Factory, Azure Databricks, Azure Synapse Analytics.<br/>
@@ -175,7 +175,7 @@ Click here to read more about a [quick guide on Oracle Database on Azure](./sql/
 <details>
 <summary><b>SQL Server 2022</b> (IaaS) - Click to expand </summary>
 
-> Latest release of SQL Server with built-in hybrid and cloud-connected capabilities.
+> SQL Server 2022 includes hybrid and cloud-connected capabilities. SQL Server 2025 is also available; compare its [features](https://learn.microsoft.com/en-us/sql/sql-server/what-s-new-in-sql-server-2025) and lifecycle before choosing a version.
 
 > - **Benefits:** Brings innovations like ledger tables, Synapse Link, and built-in security enhancements.<br/>
 > - **Differentiators:** Full hybrid flexibility for modern apps with backward compatibility.<br/>

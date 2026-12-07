@@ -45,16 +45,7 @@ Last updated: 2025-07-17
 
 ## Sample Code Snippet
 
-```bash
-# Create a new SQL Server VM in Azure
-az vm create \
-  --resource-group myResourceGroup \
-  --name mySqlServerVM \
-  --image MicrosoftSQLServer:SQL2019-WS2019:latest \
-  --admin-username azureuser \
-  --admin-password myPassword123! \
-  --public-ip-address-dns-name mySqlServerVM
-```
+Use the [SQL Server VM deployment quickstart](https://learn.microsoft.com/en-us/azure/azure-sql/virtual-machines/windows/create-sql-vm-portal) to choose a current image, networking, authentication, and licensing. Do not put administrator passwords in commands or source control.
 
 ## Implications of Using SQL Server on Azure VMs vs. PaaS Solutions
 

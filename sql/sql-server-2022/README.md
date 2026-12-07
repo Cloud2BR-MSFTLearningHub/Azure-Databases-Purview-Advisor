@@ -9,7 +9,7 @@ Last updated: 2025-07-17
 
 ----------
 
-> SQL Server 2022 is the latest release of Microsoft's SQL Server, designed to provide enhanced hybrid and cloud-connected capabilities. It introduces new features that improve performance, security, and integration with Azure services.
+> SQL Server 2022 provides hybrid and cloud-connected capabilities. SQL Server 2025 is also available; see [what's new](https://learn.microsoft.com/en-us/sql/sql-server/what-s-new-in-sql-server-2025) when choosing a version.
 
 <details>
 <summary>List of References</summary>
@@ -60,8 +60,10 @@ CREATE TABLE dbo.LedgerTable
     Description NVARCHAR(255) NOT NULL,
     CONSTRAINT CK_TransactionDate CHECK (TransactionDate >= '2022-01-01')
 )
-WITH (SYSTEM_VERSIONING = ON (HISTORY_TABLE = dbo.LedgerTableHistory));
+WITH (SYSTEM_VERSIONING = ON (HISTORY_TABLE = dbo.LedgerTableHistory), LEDGER = ON);
 ```
+
+Creating the table requires `ENABLE LEDGER` permission. See the [updatable ledger tutorial](https://learn.microsoft.com/en-us/sql/relational-databases/security/ledger/ledger-how-to-updatable-ledger-tables) for setup and verification.
 
 ## Using Ledger Tables for Data Integrity in Financial Applications
 
@@ -70,8 +72,8 @@ WITH (SYSTEM_VERSIONING = ON (HISTORY_TABLE = dbo.LedgerTableHistory));
 
 **Implications:**
 
-- **Immutable History**: Ledger tables maintain a full, cryptographically verifiable history of changes, ensuring that no data can be altered without detection.
-- **Regulatory Compliance**: Helps meet standards like SOX, PCI DSS, and GDPR by providing nonrepudiation and traceability.
+- **Tamper evidence**: Protect database digests outside the database and verify them to detect tampering. Ledger does not prevent all changes or replace access controls.
+- **Audit support**: Ledger can support an audit strategy; it does not by itself establish regulatory compliance.
 - **Streamlined Audits**: Auditors can verify data integrity without relying solely on logs or manual processes.
 - **Minimal App Changes**: Ledger tables integrate with existing SQL Server tooling and syntax, reducing the need for external blockchain solutions.
 

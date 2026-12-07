@@ -69,7 +69,7 @@ CREATE TABLE employees (
 
 - **Licensing & Support**: Azure supports Oracle BYOL (Bring Your Own License) and offers certified images for Oracle Linux and Oracle DB, but **Oracle RAC is not supported** on Azure VMs.
 - **Infrastructure Flexibility**: Azure provides VM series (Ebdsv5, M-series) optimized for memory and IOPS, ideal for Oracle workloads. On-premises environments may offer more control, but Azure enables **elastic scaling** and **global availability**.
-- **Operational Overhead**: Azure automates patching, backup, and monitoring, reducing the need for manual intervention.
+- **Operational Overhead**: On Azure VMs, customers remain responsible for configuring Oracle patching, database backups, monitoring and recovery. Managed Oracle offerings have different responsibilities.
 - **Resiliency Model**: Azure emphasizes **MTTR (Mean Time to Recovery)** over MTBF, shifting the focus from preventing failure to recovering quickly from it.
 - **Architecture Considerations**: Oracle workloads often rely on features like AWR, Exadata, or RAC. Azure requires re-architecting or replacing some of these with cloud-native equivalents.
 
@@ -94,7 +94,7 @@ CREATE TABLE employees (
   - **M-series** for large databases (up to 12 TB RAM).
 - **Storage Optimization**:
   - Choose **Premium SSD v2** or **Ultra Disks** for low-latency, high-throughput workloads.
-  - Distribute Oracle datafiles, redo logs, and TempDB across multiple disks for parallel I/O.
+  - Place Oracle datafiles, redo logs, and temporary tablespaces according to the workload's I/O and recovery needs.
 - **AWR & Statspack**: Use Oracle AWR reports to assess CPU, IOPS, and wait events before and after migration.
 - **Fetch Size Tuning**: In hybrid or multicloud setups (e.g., Oracle DB in OCI, app in Azure), **increase fetch size** to reduce network round trips and latency.
 - **Networking**: Use **Accelerated Networking** and **Proximity Placement Groups** to reduce latency between app and DB tiers.

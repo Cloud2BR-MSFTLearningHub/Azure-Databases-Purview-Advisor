@@ -38,7 +38,7 @@ Last updated: 2025-07-17
 ## Sample Code Snippet
 
 ```python
-from azure.cosmos import CosmosClient
+from azure.cosmos import CosmosClient, PartitionKey
 
 # Initialize the Cosmos client
 endpoint = "your-cosmos-db-endpoint"

@@ -9,7 +9,7 @@ Last updated: 2025-07-17
 
 ----------
 
-> Azure SQL Managed Instance is a fully managed SQL Server instance that provides near-complete compatibility with on-premises SQL Server. It is designed to simplify the migration of existing applications to the cloud without requiring code changes.
+> Azure SQL Managed Instance is a managed database service with broad SQL Server compatibility. Assess each workload for supported features and necessary migration changes.
 
 <details>
 <summary>List of References</summary>
@@ -72,10 +72,10 @@ VALUES (1, 'John', 'Doe', '2023-01-15');
 
 | Feature | Azure SQL Database | Azure SQL Managed Instance |
 |--------|---------------------|-----------------------------|
-| Deployment | Single database or elastic pool | Instance-level deployment with full SQL Server compatibility |
-| Feature Parity | Limited subset of SQL Server features | Nearly full parity (e.g., CLR, Agent, Service Broker) |
-| Cross-Database Queries | Not supported | Fully supported |
-| SQL Server Agent | Not available | Fully available |
+| Deployment | Single database or elastic pool | Managed instance with broad, but not complete, SQL Server compatibility |
+| Feature Parity | Database-focused capabilities | Broad instance-level capabilities; check feature-specific limits |
+| Cross-Database Queries | Some scenarios use elastic query | Supported within the instance, subject to feature limits |
+| SQL Server Agent | Not available; elastic jobs are an alternative | Available with differences and limitations |
 | Use Cases | Cloud-native apps | Lift-and-shift of legacy SQL workloads |
 | Linked Servers | Unsupported | Supported |
 
@@ -88,6 +88,8 @@ VALUES (1, 'John', 'Doe', '2023-01-15');
 - **Migration Benefits**: Existing Agent jobs from on-prem SQL Server can be migrated with few or no changes.
 - **Operational Limits**: Managed Instance restricts job history retention (1,000 total records, 100 per job), and certain advanced configurations are not exposed.
 - **Workarounds**: Persist job logs externally or leverage native alerting/telemetry in tandem with Azure Monitor or Log Analytics for rich insights.
+
+Review the current [SQL Agent feature comparison](https://learn.microsoft.com/en-us/azure/azure-sql/managed-instance/job-automation-managed-instance) before migrating jobs; not every SQL Server Agent feature is supported.
 
 ## Performance Considerations When Migrating Large Databases to Azure SQL Managed Instance
 

@@ -36,50 +36,12 @@ Last updated: 2025-07-17
 
 ## Sample Code Snippet
 
-```python
-from cassandra.cluster import Cluster
-
-# Connect to the Cassandra cluster
-cluster = Cluster(["your-cassandra-endpoint"])
-session = cluster.connect()
-
-# Create a keyspace
-session.execute("""
-CREATE KEYSPACE IF NOT EXISTS your_keyspace
-WITH replication = {
-    'class': 'SimpleStrategy',
-    'replication_factor': '3'
-};
-""")
-
-# Use the keyspace
-session.set_keyspace("your_keyspace")
-
-# Create a table
-session.execute("""
-CREATE TABLE IF NOT EXISTS your_table (
-    id UUID PRIMARY KEY,
-    data TEXT
-);
-""")
-
-# Insert data
-import uuid
-session.execute(
-    "INSERT INTO your_table (id, data) VALUES (%s, %s)",
-    (uuid.uuid4(), "sample data")
-)
-
-# Query data
-rows = session.execute("SELECT * FROM your_table")
-for row in rows:
-    print(row)
-```
+Use the [Microsoft Python sample](https://github.com/Azure-Samples/azure-cassandra-mi-python-v4-getting-started), configuring private network access, Cassandra credentials, datacenter, and TLS as required by your cluster. Review replication strategy and production security settings before creating keyspaces.
 
 ## Security Features
 
 - **Encryption**: Data is encrypted at rest and in transit.
-- **Access Control**: Role-based access control with integration to Azure Active Directory.
+- **Access Control**: The service uses Cassandra-native authentication and roles; directory-based authentication and client certificates have separate requirements. See [security guidance](https://learn.microsoft.com/en-us/azure/managed-instance-apache-cassandra/secure-managed-instance-apache-cassandra).
 - **Compliance**: Meets standards like ISO, SOC, and GDPR.
 
 ## Migration Strategies

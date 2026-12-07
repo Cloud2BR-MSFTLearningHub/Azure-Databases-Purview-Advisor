@@ -31,7 +31,9 @@ Last updated: 2025-07-17
 This tool consists of:
 
 - **Static Frontend**: A web-based interface for users to input their requirements and view recommendations. The frontend operates independently and uses hardcoded logic for recommendations.
-- **Optional Backend**: A Flask API that processes user inputs and provides dynamic recommendations. The backend must be deployed separately to enable advanced functionality.
+- **Separate backend example**: A Flask API is included, but the published frontend does not call it. Connecting it requires implementation and security work, not just changing a URL.
+
+The frontend uses illustrative, hard-coded rules and scores, not validated probabilities or a complete assessment. It does not check current prices, availability, compatibility, or whether every questionnaire answer affects the result. Verify recommendations against current Microsoft documentation and your workload requirements.
 
 ## Features
 
@@ -65,10 +67,10 @@ tool/
 <details>
 <summary><strong>Backend (Click here to expand) - Optional </strong></summary>
 
-> The backend (Flask API) processes user inputs and generates recommendations dynamically. To enable backend functionality:
+> The separate backend example can process user inputs. It is not connected to the frontend. To integrate it:
 
 1. Deploy the Flask API (`app.py`) to Azure App Service or Azure Functions.
-2. Update the backend URL in `script.js` to point to the deployed API.
+2. Implement and test a frontend API call, including authentication, error handling, and appropriate CORS settings.
 
 </details>
 
@@ -84,14 +86,14 @@ tool/
 > **Frontend Deployment**:
 
 1. Deploy the static web app (`index.html`, `script.js`, `styles.css`) to Azure Static Web Apps.
-2. Update the backend URL in `script.js` to point to the deployed API (if using the backend).
+2. If using the backend, implement and test the integration and protect the API before exposing it.
 
 </details>
 
 <details>
 <summary><strong>Security (Click here to expand)</strong></summary>
 
-- Secure API endpoints with Azure Active Directory (AAD) authentication.
+- Secure API endpoints with Microsoft Entra ID authentication and appropriate authorization.
 - Use HTTPS for all communications.
 
 </details>
