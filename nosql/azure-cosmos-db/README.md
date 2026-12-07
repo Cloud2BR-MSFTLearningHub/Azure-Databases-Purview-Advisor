@@ -24,10 +24,10 @@ Last updated: 2025-07-17
 
 ## Features
 
-- **Global Distribution**: Data is automatically replicated across multiple regions.
+- **Global Distribution**: Replicate data across the regions configured for the account.
 - **Multi-Model Support**: Supports document, key-value, graph, and column-family data models.
 - **Low Latency**: Provides millisecond response times for read and write operations.
-- **Elastic Scalability**: Automatically scales throughput and storage based on demand.
+- **Elastic Scalability**: Scale storage and choose an appropriate throughput mode, including autoscale where supported.
 
 ## Use Cases
 

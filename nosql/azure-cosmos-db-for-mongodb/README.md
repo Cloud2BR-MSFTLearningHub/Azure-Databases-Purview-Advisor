@@ -25,8 +25,8 @@ Last updated: 2025-07-17
 ## Features
 
 - **MongoDB Compatibility**: Supports MongoDB APIs for seamless integration.
-- **Global Distribution**: Data is automatically replicated across multiple regions.
-- **Elastic Scalability**: Automatically scales throughput and storage based on demand.
+- **Global Distribution**: Replicate data across regions configured for the account.
+- **Elastic Scalability**: Choose an appropriate throughput mode and scale configuration for your workload.
 
 ## Use Cases
 
@@ -56,7 +56,7 @@ for doc in collection.find():
 ## Security Features
 
 - **Encryption**: Data is encrypted both at rest and in transit.
-- **Access Control**: Role-based access control with Azure Active Directory integration.
+- **Access Control**: Authentication and data-plane authorization depend on the offering and configuration. See [MongoDB API role-based access control](https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/how-to-setup-role-based-access-control).
 - **Compliance**: Meets standards like ISO, SOC, and GDPR.
 
 ## Migration Strategies

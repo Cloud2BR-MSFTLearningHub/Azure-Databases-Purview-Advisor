@@ -9,7 +9,7 @@ Last updated: 2025-07-17
 
 ----------
 
-> Stay up to date with the latest announcements, features, and best practices for **Azure SQL Managed Instance**. This page curates highlights from Microsoft Build, Ignite, and official Azure blogs since 2024.
+> This page includes selected historical highlights, not a complete or continuously updated release history. Check Microsoft's [current release notes](https://learn.microsoft.com/azure/azure-sql/managed-instance/doc-changes-updates-release-notes-whats-new) for feature status, update policy, and regional availability.
 
 > [!TIP]  
 > For technical deep dives and product team insights, visit the [Azure SQL Blog](https://techcommunity.microsoft.com/t5/azure-sql-blog/bg-p/AzureSQLBlog).
@@ -27,7 +27,8 @@ Last updated: 2025-07-17
 <details>
 <summary><b>Table of Content</b> (Click to expand)</summary>
 
-- [Latest Announcements](#latest-announcements)
+- [Selected current updates](#selected-current-updates)
+- [Historical announcements](#historical-announcements)
   - [Microsoft Build 2025](#microsoft-build-2025)
   - [May 2025 Release](#may-2025-release)
   - [Microsoft Ignite 2024](#microsoft-ignite-2024)
@@ -40,7 +41,15 @@ Last updated: 2025-07-17
 
 </details>
 
-## Latest Announcements
+## Selected current updates
+
+- **SQL Server 2025 update policy:** Generally available since March 2026; evaluate compatibility and supported features before changing policy.
+- **Next-gen General Purpose:** Generally available since November 2025. Zone redundancy became generally available in November 2026 where the required regional storage support is available.
+- **Vector capabilities:** Generally available for the Always-up-to-date policy since September 2026; vector index and search are in preview with the SQL Server 2025 policy.
+
+See the [release notes](https://learn.microsoft.com/azure/azure-sql/managed-instance/doc-changes-updates-release-notes-whats-new) for details and changes.
+
+## Historical announcements
 
 ### Microsoft Build 2025
 
@@ -85,7 +94,7 @@ Last updated: 2025-07-17
 
 ## Best Practices
 
-- **Choose the right update policy**: Use “Always-up-to-date” for innovation, or “SQL Server 2022” for compatibility.  
+- **Choose the right update policy**: Compare Always-up-to-date and available SQL Server version policies, including SQL Server 2025, against compatibility and feature requirements.
 - **Use Instance Pools** to optimize cost for small workloads.  
 - **Enable Fabric Mirroring** to unlock real-time analytics without ETL.  
 - **Secure your subnet** with endpoint policies and private IPs.  

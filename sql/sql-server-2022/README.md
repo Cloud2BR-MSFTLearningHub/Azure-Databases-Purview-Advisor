@@ -95,7 +95,7 @@ Creating the table requires `ENABLE LEDGER` permission. See the [updatable ledge
 
 - **Always Encrypted with Secure Enclaves**: Enables in-place operations on encrypted data, supporting GDPR and HIPAA use cases without exposing sensitive values.
 - **Ledger Tables**: Provide cryptographic proof of data integrity, supporting audit and compliance requirements.
-- **Improved TempDB Concurrency**: Reduces contention and improves isolation, enhancing security in multi-tenant environments.
+- **TempDB Concurrency**: Improvements can reduce contention; they are not a substitute for tenant isolation or security controls.
 - **Hypervisor-Based Security**: Isolates processes from the OS using virtualization-based security (VBS), mitigating kernel-level attacks.
 - **SMB over QUIC & AES-256 Encryption**: Enhances secure data transport, especially for hybrid and remote scenarios.
 
