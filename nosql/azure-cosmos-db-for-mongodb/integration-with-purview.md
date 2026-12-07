@@ -6,174 +6,46 @@ Costa Rica
 
 [![Microsoft Purview](https://img.shields.io/badge/Microsoft-Purview-blue)](https://learn.microsoft.com/en-us/azure/purview/) [![Azure Cosmos DB for MongoDB](https://img.shields.io/badge/Azure-Cosmos%20DB%20for%20MongoDB-blue)](https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/)
 
-Last updated: 2025-07-17
+Last updated: 2026-12-06
 
 ---
 
-> Microsoft Purview provides a unified data governance solution that enables organizations to manage and govern their on-premises, multi-cloud, and SaaS data. Integrating **Azure Cosmos DB for MongoDB** with Purview allows you to discover, classify, and protect sensitive document-based data while enforcing governance standards and compliance across your organization.
+## Plan data governance
 
-<details>
-<summary>List of References</summary>
+For an existing Purview data governance account, review the connector and its
+prerequisites before connecting this source. New data governance accounts cannot
+be created. For new solutions and transitions, evaluate Microsoft Fabric and the
+transition guidance above against your specific requirements.
 
-- [Microsoft Purview Documentation](https://learn.microsoft.com/en-us/azure/purview/)
-- [Azure Cosmos DB for MongoDB Documentation](https://learn.microsoft.com/en-us/azure/cosmos-db/mongodb/)
-- [Azure Pricing Calculator](https://azure.microsoft.com/en-us/pricing/calculator/)
+- [Microsoft's connector guidance](https://learn.microsoft.com/en-us/purview/register-scan-mongodb)
+- [Data Map source and capability matrix](https://learn.microsoft.com/en-us/purview/data-map-data-sources)
 
-</details>
+Microsoft documents its Azure Cosmos DB Data Map connector for the SQL API, not as a general connector for all Cosmos DB APIs. The MongoDB connector documentation does not establish support for this Cosmos DB API: confirm compatibility and supported capabilities with Microsoft before planning a scan.
 
-<details>
-<summary>Table of Content</summary>
+The matrix distinguishes metadata scanning, automatic classification, sensitivity
+labels, policies, and lineage. A scan or catalog entry does not automatically grant
+the other capabilities. Confirm supported versions, authentication, networking,
+integration runtime, and permissions in the relevant connector documentation.
+Microsoft Purview **Unified Catalog** is not Azure Databricks **Unity Catalog**.
 
-- [How to Integrate Cosmos DB for MongoDB with Purview](#how-to-integrate-cosmos-db-for-mongodb-with-purview)
-  - [Registering the Data Source](#registering-the-data-source)
-  - [Scan Configuration](#scan-configuration)
-  - [Classification and Labeling](#classification-and-labeling)
-- [Governance and DLP Setup](#governance-and-dlp-setup)
-- [Cost Management](#cost-management)
-- [Best Practices](#best-practices)
-- [Unity Catalog Integration](#unity-catalog-integration)
+## Protect data and prevent loss
 
-</details>
+Use the database's supported identity, access-control, encryption, and auditing
+features to protect database data. Microsoft Purview DLP applies to
+[supported DLP locations](https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp),
+such as supported Microsoft 365 services, devices, and Fabric or Power BI
+workspaces. Do not assume a Purview DLP policy can directly target or mask
+database tables, rows, or columns merely because the database is cataloged.
+Evaluate DLP for supported destinations where data is used or shared.
 
-## How to Integrate Cosmos DB for MongoDB with Purview
+## Operate and estimate costs
 
-### Registering the Data Source
-
-- Navigate to the [Microsoft Purview Studio](https://web.purview.azure.com/).
-- Under **Data Map**, select **Register** > **Azure Cosmos DB for MongoDB**.
-- Provide account URI, authentication method, database names, and integration runtime details.
-- Ensure connectivity using a Managed VNet or SHIR as needed.
-
-### Scan Configuration
-
-- Choose collections to scan or use pattern-based selectors.
-- Define scan rulesets to extract metadata (e.g., schema, index fields).
-- Schedule full or incremental scans to avoid unnecessary costs and optimize discovery.
-
-### Classification and Labeling
-
-- Use built-in classifiers or create custom ones for domain-specific fields.
-- Apply sensitivity labels (e.g., Confidential, Restricted) from Microsoft Information Protection.
-- Labels can drive automated policies (e.g., data masking, alerting, role-based access).
-
-## Governance and DLP Setup
-
-> Use Microsoft Purview to create Data Loss Prevention (DLP) policies targeting MongoDB collections. Here are real-world examples:
-
-<details>
-<summary><b>E.g: DLP Policy for User Profiles</b> (Click to expand)</summary>
-
-> Protect customer and employee profile data stored in `user_data`, `accounts`, `profiles` collections.
-
-**Steps:**
-
-1. **Define a DLP Policy:** Target collections with sensitive document schemas.
-2. **Set Detection Parameters:** Trigger on PII, credentials, and contact information fields.
-3. **Policy Actions:**  
-   - Log access to sensitive fields.  
-   - Block copy/export operations for untrusted entities.
-4. **Monitor Activity:** Use built-in auditing to review scan and access logs.
-
-</details>
-
-<details>
-<summary><b>E.g: DLP Policy for Payment Transactions</b> (Click to expand)</summary>
-
-> Safeguard financial data in `payments`, `invoices`, `billing_records`.
-
-**Steps:**
-
-1. **Define Policy Scope:** Look for fields like `credit_card`, `billing_address`, and `transaction_id`.
-2. **Detection:** Use built-in financial data classifiers.
-3. **Policy Actions:**  
-   - Encrypt fields before serving to external users.  
-   - Generate alerts for more than 100 financial records queried in under 1 minute.
-4. **Audit:** Track query logs through Azure Monitor integration.
-
-</details>
-
-<details>
-<summary><b>E.g: DLP Policy for Healthcare Records</b> (Click to expand)</summary>
-
-> Protect personal health information (PHI) within `patients`, `treatment_history`, and `medications`.
-
-**Steps:**
-
-1. **Policy Creation:** Include diagnosis codes and treatment plans.
-2. **PHI Detection:** Use custom tags like `diagnosis`, `symptoms`, `prescription_id`.
-3. **Actions:**  
-   - Mask fields for users not in the HealthPractitioner group.  
-   - Block export to unsupported formats.
-4. **Logs:** Enable alerting on access by country or device-type anomalies.
-
-</details>
-
-<details>
-<summary><b>E.g: DLP Policy for HR Records</b> (Click to expand)</summary>
-
-> Secure data in `hr`, `payroll`, and `performance_reviews` collections.
-
-**Steps:**
-
-1. **Scope:** Apply to fields like `salary`, `review_score`, `benefit_plan`.
-2. **Detection:** Match on numerical ranges and string pattern validation (e.g., ID formats).
-3. **Actions:**  
-   - Restrict access to HR-only security groups.  
-   - Redact data for cross-departmental queries.
-4. **Monitoring:** Report monthly activity summaries to HR audit teams.
-
-</details>
-
-<details>
-<summary><b>E.g: DLP Policy for Legal Case Data</b> (Click to expand)</summary>
-
-> Protect sensitive legal content in `case_files`, `legal_memos`, and `contracts`.
-
-**Steps:**
-
-1. **Classifier Setup:** Identify documents referencing legal codes, client names, settlement terms.
-2. **Actions:**  
-   - Encrypt entire documents upon detection.  
-   - Flag and quarantine documents shared externally.
-3. **Compliance Logging:** Store evidence trails in Purview for 7 years.
-
-</details>
-
-## Cost Management
-
-> [!NOTE]  
-> Purview and Cosmos DB pricing are consumption-based.
-
-- **Cosmos DB Billing:** Based on RU/s, storage size, indexing, replication.
-- **Purview Billing:** Based on scan duration (vCore/hour) and volume (GB scanned).
-- **Tips:**
-  - Limit scan scope to active collections.
-  - Use Purview Data Map capacity planning.
-  - Automate cost alerts using Azure Cost Management.
-
-## Best Practices
-
-- **Schema Tagging:** Add metadata tags to collections for visibility and classification.
-- **Minimum Privilege:** Use role-based access controls via Azure AD.
-- **Regular Scans:** Automate daily or weekly scans to stay up-to-date.
-- **Cross-Service Monitoring:** Integrate with Azure Monitor and Defender for Cloud for unified security.
-
-## Unity Catalog Integration
-
-> Unlock full data lineage and policy-based access using Microsoft Purview and Unity Catalog together.
-
-### Integration Steps
-
-1. **Register Cosmos DB source in Unity Catalog (via Purview connector)**  
-2. **Create Data Products:** Classify MongoDB collections into curated data assets.  
-3. **Set Data Lineage:** Map ingestion workflows from Cosmos DB to analytics/BI tools.  
-4. **Assign Stewards and Policies:** Define who owns, maintains, and accesses the data.
-
-### Benefits
-
-- Unified governance across structured and unstructured data.
-- Compliance-ready posture for PII, PCI, HIPAA use cases.
-- Reduced risk through discoverability and controlled data distribution.
+- Assign owners for the database, data governance, security, and incident response.
+- Apply least privilege and review connectivity, credentials, logs, and access regularly.
+- Test coverage and transition plans in a nonproduction environment.
+- Check current product pricing, eligibility, and consumption in the
+  [Azure pricing calculator](https://azure.microsoft.com/en-us/pricing/calculator/)
+  and relevant Microsoft documentation; costs depend on the chosen services and usage.
 
 <!-- START BADGE -->
 <div align="center">
